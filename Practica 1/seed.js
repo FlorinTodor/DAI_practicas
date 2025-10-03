@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-import fs from 'node:fs'
+import fs from 'node:fs' //para leer el archivo JSON
 	
 import connectDB from './model/db.js'
 import Producto from './model/Producto.js'
@@ -7,7 +7,7 @@ import Producto from './model/Producto.js'
 await connectDB()
 	
 const datos_productos = Lee_archivo('datos_mercadona.json')
-const lista_productos = JSON.parse(datos_productos)
+const lista_productos = JSON.parse(datos_productos) 
 	
 await Guardar_en_modelo(Producto, lista_productos)
 	
