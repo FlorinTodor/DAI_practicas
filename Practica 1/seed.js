@@ -1,3 +1,4 @@
+// Script para cargar datos iniciales en la base de datos
 import mongoose from 'mongoose'
 import fs from 'node:fs' //para leer el archivo JSON
 	

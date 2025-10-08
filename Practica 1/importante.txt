@@ -1,1 +1,2 @@
 No enviar node_modules en la entrega
+Por otro lado, backup mostrada en backup_BD.png
