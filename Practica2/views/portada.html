@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="my-4">Portada</h1>
+    <p class="lead">Bienvenido a la tienda en línea.</p>
+
+    <div class="card-group">
+        {% for p in productos %}
+        <div class="card">
+            <img src="{{ p.url_img }}" class="card-img-top" alt="{{ p.texto_1 }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ p.texto_1 }}</h5>
+                <p class="card-text">{{ p.texto_2 }}</p>
+            </div>
+            <div class="card-footer">
+                <small class="text-body-secondary">{{ p.texto_precio }}</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
