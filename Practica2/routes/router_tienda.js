@@ -34,6 +34,5 @@ router.get('/', async (req, res)=>{
   }
 })
 
-// ... más rutas aquí en la siguiente sesión
 
 export default router
