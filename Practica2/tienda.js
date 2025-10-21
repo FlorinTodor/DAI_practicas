@@ -9,8 +9,6 @@ console.log('Conexión a base de datos establecida')
 
 const app = express()
 
-
-
 const IN = process.env.IN || 'development'
 
 nunjucks.configure('views', {         // directorio 'views' para las plantillas html

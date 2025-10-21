@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="my-4">Resultados de búsqueda</h1>
+    
+    {% if query %}
+        <p class="lead">Buscando: <strong>"{{ query }}"</strong></p>
+        <p class="text-muted">{{ productos.length }} producto(s) encontrado(s)</p>
+    {% else %}
+        <p class="lead">Introduce un término de búsqueda</p>
+    {% endif %}
+
+    {% if productos.length > 0 %}
+        <div class="row row-cols-1 row-cols-md-3 g-4"> 
+            {% for p in productos %}
+            <div class="col">
+                <div class="card h-100">
+                    <img src="{{ p.url_img }}" class="card-img-top" alt="{{ p.texto_1 }}" style="height: 200px; object-fit: contain;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ p.texto_1 }}</h5>
+                        <p class="card-text text-muted">{{ p.texto_2 }}</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        {% if p.precio_rebajado > 0 %}
+                            <span class="text-decoration-line-through text-muted">{{ p.texto_precio }}</span>
+                            <span class="text-danger fw-bold fs-5">{{ p.precio_rebajado }} € /ud.</span>
+                        {% else %}
+                            <span class="fw-bold">{{ p.texto_precio }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% elif query %}
+        <div class="alert alert-info mt-4">
+            No se encontraron productos que coincidan con tu búsqueda.
+        </div>
+    {% endif %}
+{% endblock %}

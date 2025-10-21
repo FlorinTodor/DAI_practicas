@@ -34,5 +34,33 @@ router.get('/', async (req, res)=>{
   }
 })
 
+// Búsqueda de productos en /buscar?q=..., dentro de la barra de navegación
+router.get('/buscar', async (req, res) => {
+  try {
+    const query = req.query.q || ''  // Obtener el parámetro de búsqueda de la URL
+    console.log('Búsqueda:', query)
+    
+    if (!query) {
+      return res.render('busqueda.html', { productos: [], query: '' })
+    }
+    
+    // Buscar en los campos de texto usando expresión regular (case insensitive)
+    const productos = await Producto.find({
+      $or: [
+        { texto_1: { $regex: query, $options: 'i' } }, 
+        { texto_2: { $regex: query, $options: 'i' } },
+        { categoría: { $regex: query, $options: 'i' } },
+        { subcategoria: { $regex: query, $options: 'i' } }
+      ]
+    })
+    
+    console.log(`Encontrados ${productos.length} productos`) // Log de depuración
+    res.render('busqueda.html', { productos, query }) // Pasar la consulta para mostrarla en la plantilla
+  } catch (err) {
+    console.error(err)
+    res.status(500).send({ error: err.message })
+  }
+})
+
 
 export default router

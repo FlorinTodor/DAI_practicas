@@ -35,6 +35,11 @@ const productoSchema = new mongoose.Schema({
 	precio_euros: {
 		type: Number,
 		required: true,
+	},
+	precio_rebajado: { 
+		type: Number,
+		required: false,
+		default: 0
 	}
 });
 
