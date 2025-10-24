@@ -62,5 +62,45 @@ router.get('/buscar', async (req, res) => {
   }
 })
 
+// Añadir producto al carrito
+router.get('/al_carrito/:id', async (req, res) => {
+  try {
+    const productoId = req.params.id
+    const producto = await Producto.findById(productoId)
+    
+    if (!producto) {
+      return res.status(404).send('Producto no encontrado')
+    }
+    
+    // Inicializar el carrito si no existe
+    if (!req.session.carrito) {
+      req.session.carrito = []
+      req.session.precioTotal = 0
+    }
+    
+    // Añadir producto al carrito
+    req.session.carrito.push({
+      _id: producto._id,
+      texto_1: producto.texto_1,
+      texto_2: producto.texto_2,
+      url_img: producto.url_img,
+      precio: producto.precio_rebajado > 0 ? producto.precio_rebajado : producto.precio_euros
+    })
+    
+    // Actualizar precio total
+    const precio = producto.precio_rebajado > 0 ? producto.precio_rebajado : producto.precio_euros
+    req.session.precioTotal = parseFloat((parseFloat(req.session.precioTotal) + precio).toFixed(2))
+    
+    console.log('Carrito:', req.session.carrito.length, 'productos, Total:', req.session.precioTotal)
+    
+    // Redirigir a la página anterior o a la portada
+    const referer = req.get('referer') || '/'
+    res.redirect(referer)
+  } catch (err) {
+    console.error(err)
+    res.status(500).send({ error: err.message })
+  }
+})
+
 
 export default router

@@ -18,12 +18,17 @@
                         <div>
                             <span class="text-decoration-line-through text-muted" style="font-size: 0.9rem;">{{ p.texto_precio }}</span>
                         </div>
-                        <div>
+                        <div class="mb-2">
                             <span class="text-danger fw-bold" style="font-size: 1.3rem;">{{ p.precio_rebajado }} € /ud.</span>
                         </div>
                     {% else %}
-                        <span class="fw-bold" style="font-size: 1.1rem;">{{ p.texto_precio }}</span>
+                        <div class="mb-2">
+                            <span class="fw-bold" style="font-size: 1.1rem;">{{ p.texto_precio }}</span>
+                        </div>
                     {% endif %}
+                    <button class="btn btn-success w-100" onclick="location.href='/al_carrito/{{ p._id }}'">
+                        <i class="bi bi-cart-plus"></i> Añadir al carrito
+                    </button>
                 </div>
             </div>
         </div>

@@ -1,5 +1,6 @@
 // tienda.js 
 import express   from "express"
+import session   from "express-session"
 import nunjucks  from "nunjucks"
 import TiendaRouter from "./routes/router_tienda.js"
 import connectDB from "./model/db.js"
@@ -8,6 +9,13 @@ console.log('Conexión a base de datos establecida')
 
 
 const app = express()
+
+// Configurar sesiones
+app.use(session({
+	secret: 'my-secret',      // a secret string used to sign the session ID cookie
+	resave: false,            // don't save session if unmodified
+	saveUninitialized: false  // don't create session until something stored
+}))
 
 const IN = process.env.IN || 'development'
 
@@ -20,6 +28,14 @@ nunjucks.configure('views', {         // directorio 'views' para las plantillas 
 app.set('view engine', 'html')
 
 app.use('/static', express.static('public'))     // directorio public para archivos css, js, imágenes, etc.
+
+// Middleware para pasar datos de sesión a todas las vistas
+app.use((req, res, next) => {
+	res.locals.carrito = req.session.carrito || []
+	res.locals.numProductos = req.session.carrito ? req.session.carrito.length : 0
+	res.locals.precioTotal = req.session.precioTotal || 0
+	next()
+})
 
 // test para el servidor
 app.get("/hola", (req, res) => {

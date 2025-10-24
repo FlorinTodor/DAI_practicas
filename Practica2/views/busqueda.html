@@ -22,11 +22,20 @@
                     </div>
                     <div class="card-footer bg-white">
                         {% if p.precio_rebajado > 0 %}
-                            <span class="text-decoration-line-through text-muted">{{ p.texto_precio }}</span>
-                            <span class="text-danger fw-bold fs-5">{{ p.precio_rebajado }} € /ud.</span>
+                            <div>
+                                <span class="text-decoration-line-through text-muted">{{ p.texto_precio }}</span>
+                            </div>
+                            <div class="mb-2">
+                                <span class="text-danger fw-bold fs-5">{{ p.precio_rebajado }} € /ud.</span>
+                            </div>
                         {% else %}
-                            <span class="fw-bold">{{ p.texto_precio }}</span>
+                            <div class="mb-2">
+                                <span class="fw-bold">{{ p.texto_precio }}</span>
+                            </div>
                         {% endif %}
+                        <button class="btn btn-success w-100" onclick="location.href='/al_carrito/{{ p._id }}'">
+                            <i class="bi bi-cart-plus"></i> Añadir al carrito
+                        </button>
                     </div>
                 </div>
             </div>
