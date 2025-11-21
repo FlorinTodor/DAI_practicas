@@ -1,0 +1,71 @@
+### API RESTful - Tienda DAI
+@baseUrl = http://localhost:8000
+
+### VARIABLES: Usamos ID para las pruebas
+@productoId = 691ef5ceea15ee3d53455cdd
+
+### 1. GET - Obtener todos los productos
+GET {{baseUrl}}/api/productos
+
+### 2. GET - Obtener un producto por ID
+GET {{baseUrl}}/api/productos/{{productoId}}
+
+### 3. GET - ID inválido (debe dar error 400)
+GET {{baseUrl}}/api/productos/123456
+
+### 4. GET - Producto inexistente (debe dar error 404)
+GET {{baseUrl}}/api/productos/507f1f77bcf86cd799439011
+
+### 5. POST - Crear un nuevo producto (copiar el id y colocarlo en la variable productoId arriba)
+# @name crearProducto
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "categoría": "Aceites",
+  "subcategoria": "Aceite de oliva",
+  "url_img": "https://img.freepik.com/foto-gratis/botella-aceite-oliva-aislada-sobre-fondo-blanco_93675-135321.jpg",
+  "texto_1": "Aceite de Oliva Extra Premium TEST",
+  "texto_2": "1 litro",
+  "texto_precio": "9.99 € /ud.",
+  "precio_euros": 9.99,
+  "precio_rebajado": 0
+}
+
+### 6. POST - Crear producto sin campos requeridos (error 400)
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "categoría": "Aceites",
+  "precio_euros": 5.99
+}
+
+### 7. PUT - Actualizar precio de un producto
+PUT {{baseUrl}}/api/productos/{{productoId}}
+Content-Type: application/json
+
+{
+  "precio_euros": 9.99,
+  "precio_rebajado": 7.99
+}
+
+### 8. PUT - Actualizar solo precio rebajado
+PUT {{baseUrl}}/api/productos/{{productoId}}
+Content-Type: application/json
+
+{
+  "precio_rebajado": 5.99
+}
+
+### 9. PUT - Sin datos (error 400)
+PUT {{baseUrl}}/api/productos/{{productoId}}
+Content-Type: application/json
+
+{}
+
+### 10. DELETE - Eliminar un producto 
+DELETE {{baseUrl}}/api/productos/{{productoId}}
+
+### 11. DELETE - Producto inexistente (error 404)
+DELETE {{baseUrl}}/api/productos/507f1f77bcf86cd799439011

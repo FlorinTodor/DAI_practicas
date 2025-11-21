@@ -1,0 +1,124 @@
+// routes/router_api.js
+import express from 'express';
+import Producto from '../model/Producto.js';
+import logger from '../config/logger.js';
+
+const router = express.Router();
+
+// GET /api/productos - Obtener todos los productos
+router.get('/productos', async (req, res) => {
+  try {
+    logger.info('GET /api/productos - Obteniendo todos los productos');
+    const productos = await Producto.find();
+    logger.info(`GET /api/productos - ${productos.length} productos encontrados`);
+    res.json(productos);
+  } catch (error) {
+    logger.error(`GET /api/productos - Error: ${error.message}`);
+    res.status(500).json({ error: 'Error al obtener productos', message: error.message });
+  }
+});
+
+// GET /api/productos/:id - Obtener un producto por ID
+router.get('/productos/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    logger.info(`GET /api/productos/${id}`);
+    
+    const producto = await Producto.findById(id);
+    
+    if (!producto) {
+      logger.warn(`GET /api/productos/${id} - Producto no encontrado`);
+      return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    logger.info(`GET /api/productos/${id} - Producto: ${producto.texto_1}`);
+    res.json(producto);
+  } catch (error) {
+    logger.error(`GET /api/productos/${id} - Error: ${error.message}`);
+    if (error.name === 'CastError') {
+      return res.status(400).json({ error: 'ID inválido' });
+    }
+    res.status(500).json({ error: 'Error al obtener producto', message: error.message });
+  }
+});
+
+// POST /api/productos - Crear un nuevo producto
+router.post('/productos', async (req, res) => {
+  try {
+    logger.info('POST /api/productos - Creando producto');
+    const nuevoProducto = new Producto(req.body);
+    const productoGuardado = await nuevoProducto.save();
+    logger.info(`POST /api/productos - Producto creado: ${productoGuardado._id}`);
+    res.status(201).json({ message: 'Producto creado', producto: productoGuardado });
+  } catch (error) {
+    logger.error(`POST /api/productos - Error: ${error.message}`);
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ error: 'Error de validación', message: error.message });
+    }
+    res.status(500).json({ error: 'Error al crear producto', message: error.message });
+  }
+});
+
+// PUT /api/productos/:id - Actualizar precio de un producto
+router.put('/productos/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const { precio_euros, precio_rebajado } = req.body;
+    
+    logger.info(`PUT /api/productos/${id} - Actualizando precio`);
+    
+    if (precio_euros === undefined && precio_rebajado === undefined) {
+      return res.status(400).json({ error: 'Debe proporcionar precio_euros o precio_rebajado' });
+    }
+    
+    const updateData = {};
+    if (precio_euros !== undefined) updateData.precio_euros = precio_euros;
+    if (precio_rebajado !== undefined) updateData.precio_rebajado = precio_rebajado;
+    
+    const productoActualizado = await Producto.findByIdAndUpdate(
+      id,
+      updateData,
+      { new: true, runValidators: true }
+    );
+    
+    if (!productoActualizado) {
+      logger.warn(`PUT /api/productos/${id} - Producto no encontrado`);
+      return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    logger.info(`PUT /api/productos/${id} - Precio actualizado`);
+    res.json({ message: 'Precio actualizado', producto: productoActualizado });
+  } catch (error) {
+    logger.error(`PUT /api/productos/${id} - Error: ${error.message}`);
+    if (error.name === 'CastError') {
+      return res.status(400).json({ error: 'ID inválido' });
+    }
+    res.status(500).json({ error: 'Error al actualizar producto', message: error.message });
+  }
+});
+
+// DELETE /api/productos/:id - Eliminar un producto
+router.delete('/productos/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    logger.info(`DELETE /api/productos/${id}`);
+    
+    const productoEliminado = await Producto.findByIdAndDelete(id);
+    
+    if (!productoEliminado) {
+      logger.warn(`DELETE /api/productos/${id} - Producto no encontrado`);
+      return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
+    logger.info(`DELETE /api/productos/${id} - Eliminado: ${productoEliminado.texto_1}`);
+    res.json({ message: 'Producto eliminado', producto: productoEliminado });
+  } catch (error) {
+    logger.error(`DELETE /api/productos/${id} - Error: ${error.message}`);
+    if (error.name === 'CastError') {
+      return res.status(400).json({ error: 'ID inválido' });
+    }
+    res.status(500).json({ error: 'Error al eliminar producto', message: error.message });
+  }
+});
+
+export default router;

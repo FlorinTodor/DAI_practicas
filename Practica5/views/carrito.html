@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+// ESTO  ESTARÁ POSTERIORMENTE EN EL PROYECTO FINALIZADO
+{% block content %}
+    <h1 class="my-4">Carrito de Compra</h1>
+    
+    {% if carrito.length > 0 %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Descripción</th>
+                                <th class="text-end">Precio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in carrito %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ item.url_img }}" alt="{{ item.texto_1 }}" 
+                                             style="width: 60px; height: 60px; object-fit: contain;" class="me-3">
+                                        <strong>{{ item.texto_1 }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ item.texto_2 }}</td>
+                                <td class="text-end">{{ item.precio }} €</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Resumen del pedido</h5>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Productos ({{ numProductos }})</span>
+                            <strong>{{ precioTotal }} €</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5>Total:</h5>
+                            <h5 class="text-success">{{ precioTotal }} €</h5>
+                        </div>
+                        <button class="btn btn-success w-100 mb-2">Proceder al pago</button>
+                        <a href="/" class="btn btn-outline-secondary w-100">Seguir comprando</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <h4 class="alert-heading">Tu carrito está vacío</h4>
+            <p>Añade productos a tu carrito para empezar a comprar.</p>
+            <hr>
+            <a href="/" class="btn btn-primary">Ver productos</a>
+        </div>
+    {% endif %}
+{% endblock %}

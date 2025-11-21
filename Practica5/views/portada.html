@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="my-4">Portada</h1>
+    <p class="lead">Bienvenido a la tienda en línea.</p>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for p in productos %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="{{ p.url_img }}" class="card-img-top" alt="{{ p.texto_1 }}" style="height: 250px; object-fit: contain; padding: 1rem;">
+                <div class="card-body">
+                    <h5 class="card-title" style="font-size: 1rem; min-height: 3rem;">{{ p.texto_1 }}</h5>
+                    <p class="card-text text-muted" style="font-size: 0.9rem;">{{ p.texto_2 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    {% if p.precio_rebajado > 0 %}
+                        <div>
+                            <span class="text-decoration-line-through text-muted" style="font-size: 0.9rem;">{{ p.texto_precio }}</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-danger fw-bold" style="font-size: 1.3rem;">{{ p.precio_rebajado }} € /ud.</span>
+                        </div>
+                    {% else %}
+                        <div class="mb-2">
+                            <span class="fw-bold" style="font-size: 1.1rem;">{{ p.texto_precio }}</span>
+                        </div>
+                    {% endif %}
+                    <button class="btn btn-success w-100" onclick="location.href='/al_carrito/{{ p._id }}'">
+                        <i class="bi bi-cart-plus"></i> Añadir al carrito
+                    </button>
+                    {% if admin %}
+                    <button class="btn btn-warning w-100 mt-2">
+                        <i class="bi bi-pencil-square"></i> Cambiar precio
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+
