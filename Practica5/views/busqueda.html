@@ -26,20 +26,39 @@
                                 <span class="text-decoration-line-through text-muted">{{ p.texto_precio }}</span>
                             </div>
                             <div class="mb-2">
-                                <span class="text-danger fw-bold fs-5">{{ p.precio_rebajado }} € /ud.</span>
+                                <span class="text-danger fw-bold fs-5" data-precio-display="{{ p._id }}">{{ p.precio_rebajado }} € /ud.</span>
                             </div>
                         {% else %}
                             <div class="mb-2">
-                                <span class="fw-bold">{{ p.texto_precio }}</span>
+                                <span class="fw-bold" data-precio-display="{{ p._id }}">{{ p.texto_precio }}</span>
                             </div>
                         {% endif %}
                         <button class="btn btn-success w-100" onclick="location.href='/al_carrito/{{ p._id }}'">
                             <i class="bi bi-cart-plus"></i> Añadir al carrito
                         </button>
                         {% if admin %}
-                        <button class="btn btn-warning w-100 mt-2">
-                            <i class="bi bi-pencil-square"></i> Cambiar precio
-                        </button>
+                        <div class="mt-2">
+                            <label for="precio-{{ p._id }}" class="form-label small mb-1">Nuevo precio:</label>
+                            <div class="input-group input-group-sm mb-2">
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="precio-{{ p._id }}"
+                                    data-input-producto="{{ p._id }}"
+                                    value="{{ p.precio_euros }}" 
+                                    step="0.01" 
+                                    min="0.01"
+                                    placeholder="Precio en €"
+                                >
+                                <span class="input-group-text">€</span>
+                            </div>
+                            <button 
+                                class="btn btn-warning w-100 btn-cambiar-precio"
+                                data-producto-id="{{ p._id }}"
+                            >
+                                <i class="bi bi-pencil-square"></i> Cambiar precio
+                            </button>
+                        </div>
                         {% endif %}
                     </div>
                 </div>

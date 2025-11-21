@@ -71,9 +71,38 @@ router.put('/productos/:id', async (req, res) => {
       return res.status(400).json({ error: 'Debe proporcionar precio_euros o precio_rebajado' });
     }
     
+    // Obtener el producto actual para comparar precios
+    const productoActual = await Producto.findById(id);
+    
+    if (!productoActual) {
+      logger.warn(`PUT /api/productos/${id} - Producto no encontrado`);
+      return res.status(404).json({ error: 'Producto no encontrado' });
+    }
+    
     const updateData = {};
-    if (precio_euros !== undefined) updateData.precio_euros = precio_euros;
-    if (precio_rebajado !== undefined) updateData.precio_rebajado = precio_rebajado;
+    
+    // Si se proporciona un nuevo precio_euros
+    if (precio_euros !== undefined) {
+      const precioOriginal = productoActual.precio_euros;
+      
+      // Si el nuevo precio es MENOR que el original -> es una rebaja
+      if (precio_euros < precioOriginal) {
+        updateData.precio_rebajado = precio_euros;
+        // Mantener el precio_euros original (no cambiarlo)
+        logger.info(`PUT /api/productos/${id} - Aplicando rebaja: ${precioOriginal}€ -> ${precio_euros}€`);
+      } else {
+        // Si el nuevo precio es MAYOR o IGUAL -> actualizar precio normal y quitar rebaja
+        updateData.precio_euros = precio_euros;
+        updateData.precio_rebajado = 0;
+        updateData.texto_precio = `${precio_euros.toFixed(2)} € /ud.`;
+        logger.info(`PUT /api/productos/${id} - Actualizando precio normal a ${precio_euros}€`);
+      }
+    }
+    
+    // Si se proporciona precio_rebajado explícitamente (para resetear)
+    if (precio_rebajado !== undefined && precio_euros === undefined) {
+      updateData.precio_rebajado = precio_rebajado;
+    }
     
     const productoActualizado = await Producto.findByIdAndUpdate(
       id,
@@ -81,12 +110,7 @@ router.put('/productos/:id', async (req, res) => {
       { new: true, runValidators: true }
     );
     
-    if (!productoActualizado) {
-      logger.warn(`PUT /api/productos/${id} - Producto no encontrado`);
-      return res.status(404).json({ error: 'Producto no encontrado' });
-    }
-    
-    logger.info(`PUT /api/productos/${id} - Precio actualizado`);
+    logger.info(`PUT /api/productos/${id} - Precio actualizado correctamente`);
     res.json({ message: 'Precio actualizado', producto: productoActualizado });
   } catch (error) {
     logger.error(`PUT /api/productos/${id} - Error: ${error.message}`);
