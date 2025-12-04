@@ -145,4 +145,33 @@ router.delete('/productos/:id', async (req, res) => {
   }
 });
 
+// GET /api/busqueda-anticipada/:query - Búsqueda anticipada de productos
+router.get('/busqueda-anticipada/:query', async (req, res) => {
+  const { query } = req.params;
+  try {
+    logger.info(`GET /api/busqueda-anticipada/${query}`);
+    
+    // Validar que la query tenga al menos 3 caracteres
+    if (query.length < 3) {
+      return res.json({ productos: [], count: 0, message: 'La búsqueda debe tener al menos 3 caracteres' });
+    }
+    
+    // Buscar productos que contengan el texto en cualquier campo
+    const productos = await Producto.find({
+      $or: [
+        { texto_1: { $regex: query, $options: 'i' } },
+        { texto_2: { $regex: query, $options: 'i' } },
+        { categoría: { $regex: query, $options: 'i' } },
+        { subcategoria: { $regex: query, $options: 'i' } }
+      ]
+    }).limit(50); // Limitar a 50 resultados para mejor rendimiento
+    
+    logger.info(`GET /api/busqueda-anticipada/${query} - ${productos.length} productos encontrados`);
+    res.json({ productos, count: productos.length });
+  } catch (error) {
+    logger.error(`GET /api/busqueda-anticipada/${query} - Error: ${error.message}`);
+    res.status(500).json({ error: 'Error en la búsqueda', message: error.message });
+  }
+});
+
 export default router;
