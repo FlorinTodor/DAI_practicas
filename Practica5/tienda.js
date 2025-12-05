@@ -89,11 +89,6 @@ app.use("/api", ApiRouter);
 // Router de usuarios (debe ir antes del router de tienda)
 app.use("/usuarios", UsuariosRouter);
 
-// Ruta para la búsqueda anticipada (Práctica 5.2)
-app.get("/busqueda-anticipada", (req, res) => {
-  res.sendFile('busqueda-anticipada.html', { root: './public' });
-});
-
 // El router de la tienda tiene que ser el ultimo.
 app.use("/", TiendaRouter);
 const PORT = process.env.PORT || 8000;

@@ -97,5 +97,9 @@ router.get('/al_carrito/:id', async (req, res) => {
   }
 })
 
+// Búsqueda anticipada - Práctica 5.3
+router.get('/busqueda-anticipada', (req, res) => {
+  res.render('busqueda-anticipada.html')
+})
 
 export default router

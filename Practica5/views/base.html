@@ -27,6 +27,8 @@
           <img src="/static/images/logo-tienda.png" alt="Logo Tienda DAI" style="height:80px; margin-right:10px;">
         </a>
         <a class="navbar-brand" href="/">Tienda DAI</a>
+        
+        {% block barra_busqueda %}
         <a href="/busqueda-anticipada" class="text-muted text-decoration-none me-3">Búsqueda anticipada</a>
         <form class="d-flex" role="search" action="/buscar" method="GET">
           <input
@@ -39,6 +41,7 @@
           />
           <button class="btn btn-outline-success" type="submit">Buscar</button>
         </form>
+        {% endblock %}
         
         <!-- Carrito (solo visual, sin click) -->
         <div class="d-flex align-items-center border rounded px-3 py-2 ms-3 position-relative cart-display">
