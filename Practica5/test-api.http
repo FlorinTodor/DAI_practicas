@@ -28,7 +28,7 @@ Content-Type: application/json
   "texto_1": "Aceite de Oliva Extra Premium TEST",
   "texto_2": "1 litro",
   "texto_precio": "9.99 € /ud.",
-  "precio_euros": 9.99,
+  "precio_euros": 1,
   "precio_rebajado": 0
 }
 

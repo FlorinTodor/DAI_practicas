@@ -44,14 +44,9 @@ router.get('/buscar', async (req, res) => {
       return res.render('busqueda.html', { productos: [], query: '' })
     }
     
-    // Buscar en los campos de texto usando expresión regular (case insensitive)
+    // Buscar SOLO en el nombre del producto (texto_1)
     const productos = await Producto.find({
-      $or: [
-        { texto_1: { $regex: query, $options: 'i' } }, 
-        { texto_2: { $regex: query, $options: 'i' } },
-        { categoría: { $regex: query, $options: 'i' } },
-        { subcategoria: { $regex: query, $options: 'i' } }
-      ]
+      texto_1: { $regex: query, $options: 'i' }
     })
     
     console.log(`Encontrados ${productos.length} productos`) // Log de depuración

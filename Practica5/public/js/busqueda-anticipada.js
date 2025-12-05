@@ -1,112 +1,70 @@
-// busqueda-anticipada.js - Práctica 5.2: Búsqueda anticipada con TailwindCSS
+// busqueda-anticipada.js - Práctica 5.3
 
-let timeoutId = null;
-
-// Función para realizar la búsqueda
-const buscarProductos = async (query) => {
-	const loadingIndicator = document.getElementById('loading-indicator');
-	const resultadosContainer = document.getElementById('resultados-container');
-	const mensajeInicial = document.getElementById('mensaje-inicial');
-	const sinResultados = document.getElementById('sin-resultados');
-	const resultadosCount = document.getElementById('resultados-count');
-	const resultadosQuery = document.getElementById('resultados-query');
+// Mostrar un producto usando el template
+function muestraProducto(p) {
+	const template = document.getElementById('plantilla');
+	const clonado = template.content.cloneNode(true);
 	
-	// Limpiar query
+	// Rellenar datos
+	clonado.querySelector('[data-img]').src = p.url_img || '';
+	clonado.querySelector('[data-texto1]').textContent = p.texto_1 || '';
+	clonado.querySelector('[data-precio]').textContent = p.texto_precio || `${p.precio_euros} €`;
+	
+	// Botón añadir al carrito
+	clonado.querySelector('[data-btn]').onclick = () => {
+		window.location.href = `/al_carrito/${p._id}`;
+	};
+	
+	return clonado;
+}
+
+// Realizar la búsqueda
+async function buscarProductos(query) {
 	query = query.trim();
 	
-	// Si la query está vacía, mostrar mensaje inicial
-	if (query.length === 0) {
-		mensajeInicial.classList.remove('hidden');
-		resultadosContainer.classList.add('hidden');
-		sinResultados.classList.add('hidden');
-		loadingIndicator.classList.add('hidden');
-		return;
-	}
+	const tarjetas = document.getElementById('tarjetas');
+	const resultados = document.getElementById('resultados-container');
+	const mensajeInicial = document.getElementById('mensaje-inicial');
+	const sinResultados = document.getElementById('sin-resultados');
+	const contador = document.getElementById('resultados-count');
 	
-	// Si tiene menos de 3 caracteres, no buscar
+	// Menos de 3 caracteres: mostrar mensaje inicial
 	if (query.length < 3) {
-		mensajeInicial.classList.remove('hidden');
-		resultadosContainer.classList.add('hidden');
-		sinResultados.classList.add('hidden');
-		loadingIndicator.classList.add('hidden');
+		mensajeInicial.classList.remove('d-none');
+		resultados.classList.add('d-none');
+		sinResultados.classList.add('d-none');
 		return;
 	}
 	
-	// Mostrar indicador de carga
-	loadingIndicator.classList.remove('hidden');
-	mensajeInicial.classList.add('hidden');
-	resultadosContainer.classList.add('hidden');
-	sinResultados.classList.add('hidden');
+	// Limpiar tarjetas anteriores
+	tarjetas.innerHTML = '';
 	
-	try {
-		console.log(`[Búsqueda] Buscando: "${query}"`);
-		
-		// Llamada al API
-		const response = await fetch(`/api/busqueda-anticipada/${encodeURIComponent(query)}`);
-		
-		if (!response.ok) {
-			throw new Error(`Error ${response.status}: ${response.statusText}`);
-		}
-		
-		const data = await response.json();
-		console.log(`[Búsqueda] Resultados:`, data);
-		
-		// Ocultar indicador de carga
-		loadingIndicator.classList.add('hidden');
-		
-		// Actualizar contador y query
-		resultadosCount.textContent = data.count;
-		resultadosQuery.textContent = `Buscando: "${query}"`;
-		
-		// Mostrar resultados o mensaje sin resultados
-		if (data.count > 0) {
-			resultadosContainer.classList.remove('hidden');
-			sinResultados.classList.add('hidden');
-		} else {
-			resultadosContainer.classList.add('hidden');
-			sinResultados.classList.remove('hidden');
-		}
-		
-	} catch (error) {
-		console.error('[Búsqueda] Error:', error);
-		loadingIndicator.classList.add('hidden');
-		
-		// Mostrar mensaje de error
-		alert(`Error en la búsqueda: ${error.message}`);
-	}
-};
-
-// Función con debounce para evitar muchas peticiones
-const buscarConDebounce = (query) => {
-	// Cancelar timeout anterior si existe
-	if (timeoutId) {
-		clearTimeout(timeoutId);
-	}
+	// Llamar al API
+	const response = await fetch(`/api/busqueda-anticipada/${encodeURIComponent(query)}`);
+	const data = await response.json();
 	
-	// Crear nuevo timeout (espera 500ms después de que el usuario deje de escribir)
-	timeoutId = setTimeout(() => {
-		buscarProductos(query);
-	}, 500);
-};
+	// Actualizar contador
+	contador.textContent = data.count;
+	
+	if (data.count > 0) {
+		// Mostrar tarjetas
+		mensajeInicial.classList.add('d-none');
+		sinResultados.classList.add('d-none');
+		resultados.classList.remove('d-none');
+		
+		data.productos.forEach(p => {
+			tarjetas.appendChild(muestraProducto(p));
+		});
+	} else {
+		// Sin resultados
+		mensajeInicial.classList.add('d-none');
+		resultados.classList.add('d-none');
+		sinResultados.classList.remove('d-none');
+	}
+}
 
-// Inicializar cuando el DOM esté listo
+// Inicializar cuando carga la página
 document.addEventListener('DOMContentLoaded', () => {
-	const inputBusqueda = document.getElementById('busqueda-input');
-	
-	if (!inputBusqueda) {
-		console.error('[Búsqueda] No se encontró el input de búsqueda');
-		return;
-	}
-	
-	console.log('[Búsqueda] Sistema de búsqueda anticipada inicializado');
-	
-	// Event listener para el input
-	inputBusqueda.addEventListener('input', (evt) => {
-		const query = evt.target.value;
-		console.log(`[Búsqueda] Input: "${query}"`);
-		buscarConDebounce(query);
-	});
-	
-	// Focus automático en el input
-	inputBusqueda.focus();
+	const input = document.getElementById('busqueda-input');
+	input.addEventListener('input', (e) => buscarProductos(e.target.value));
 });

@@ -1,9 +1,10 @@
 import mongoose from 'mongoose';
 import fs from 'node:fs';
 import Producto from './model/Producto.js';
+import connectDB from './model/db.js';
 
-// Conectar a MongoDB
-await mongoose.connect('mongodb://localhost:27017/mercadona');
+// Conectar a MongoDB usando la configuración con autenticación
+await connectDB();
 
 // Leer datos del JSON
 const datos = JSON.parse(fs.readFileSync('datos_mercadona.json', 'utf8'));

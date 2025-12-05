@@ -156,15 +156,11 @@ router.get('/busqueda-anticipada/:query', async (req, res) => {
       return res.json({ productos: [], count: 0, message: 'La búsqueda debe tener al menos 3 caracteres' });
     }
     
-    // Buscar productos que contengan el texto en cualquier campo
+    // Buscar productos que contengan el texto SOLO en el nombre (texto_1)
+    // No buscamos en categoría para evitar resultados irrelevantes
     const productos = await Producto.find({
-      $or: [
-        { texto_1: { $regex: query, $options: 'i' } },
-        { texto_2: { $regex: query, $options: 'i' } },
-        { categoría: { $regex: query, $options: 'i' } },
-        { subcategoria: { $regex: query, $options: 'i' } }
-      ]
-    }).limit(50); // Limitar a 50 resultados para mejor rendimiento
+      texto_1: { $regex: query, $options: 'i' }
+    });
     
     logger.info(`GET /api/busqueda-anticipada/${query} - ${productos.length} productos encontrados`);
     res.json({ productos, count: productos.length });
