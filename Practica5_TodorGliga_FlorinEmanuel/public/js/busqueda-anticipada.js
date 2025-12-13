@@ -5,10 +5,18 @@ function muestraProducto(p) {
 	const template = document.getElementById('plantilla');
 	const clonado = template.content.cloneNode(true);
 	
+	// Determinar el precio a mostrar (rebajado tiene prioridad)
+	let precioMostrar;
+	if (p.precio_rebajado && p.precio_rebajado > 0) {
+		precioMostrar = `${p.precio_rebajado.toFixed(2)} € /ud.`;
+	} else {
+		precioMostrar = p.texto_precio || `${p.precio_euros} €`;
+	}
+	
 	// Rellenar datos
 	clonado.querySelector('[data-img]').src = p.url_img || '';
 	clonado.querySelector('[data-texto1]').textContent = p.texto_1 || '';
-	clonado.querySelector('[data-precio]').textContent = p.texto_precio || `${p.precio_euros} €`;
+	clonado.querySelector('[data-precio]').textContent = precioMostrar;
 	
 	// Botón añadir al carrito
 	clonado.querySelector('[data-btn]').onclick = () => {

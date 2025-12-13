@@ -88,6 +88,7 @@ router.put('/productos/:id', async (req, res) => {
       // Si el nuevo precio es MENOR que el original -> es una rebaja
       if (precio_euros < precioOriginal) {
         updateData.precio_rebajado = precio_euros;
+        updateData.texto_precio = `${precio_euros.toFixed(2)} € /ud.`;
         // Mantener el precio_euros original (no cambiarlo)
         logger.info(`PUT /api/productos/${id} - Aplicando rebaja: ${precioOriginal}€ -> ${precio_euros}€`);
       } else {
