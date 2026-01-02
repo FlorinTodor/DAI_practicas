@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda DAI - Índice</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+      /* Estilos personalizados */
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+      
+      .hero-section {
+        padding: 4rem 0;
+        text-align: center;
+      }
+      
+      .logo-container {
+        margin-bottom: 2rem;
+      }
+      
+      .logo-container img {
+        height: 120px;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+      }
+      
+      .main-title {
+        color: #28a745;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+      
+      .subtitle {
+        color: #6c757d;
+        margin-bottom: 3rem;
+      }
+      
+      .card-link {
+        text-decoration: none;
+        color: inherit;
+      }
+      
+      .feature-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        height: 100%;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      }
+      
+      .card-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+      }
+      
+      .tienda-card { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); }
+      .busqueda-card { background: linear-gradient(135deg, #007bff 0%, #6610f2 100%); }
+      .react-card { background: linear-gradient(135deg, #61dafb 0%, #21a1f1 100%); }
+      
+      .feature-card .card-body {
+        color: white;
+        padding: 2rem;
+      }
+      
+      .feature-card .card-title {
+        color: white;
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      
+      .feature-card .card-text {
+        opacity: 0.9;
+      }
+      
+      .footer {
+        margin-top: 4rem;
+        padding: 2rem 0;
+        text-align: center;
+        color: #6c757d;
+      }
+      
+      .tech-badges {
+        margin-top: 3rem;
+      }
+      
+      .tech-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        margin: 0.25rem;
+        background: white;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: #495057;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero-section">
+        <div class="logo-container">
+          <img src="/public/images/logo-tienda.png" alt="Logo Tienda DAI" onerror="this.style.display='none'">
+        </div>
+        <h1 class="main-title display-4">
+          <i class="bi bi-shop"></i> Tienda DAI
+        </h1>
+        <p class="subtitle lead">
+          Práctica de Desarrollo de Aplicaciones para Internet
+        </p>
+        
+        <div class="row justify-content-center g-4">
+          <!-- Tarjeta Tienda Principal -->
+          <div class="col-md-4">
+            <a href="/" class="card-link">
+              <div class="card feature-card tienda-card">
+                <div class="card-body text-center">
+                  <div class="card-icon">
+                    <i class="bi bi-cart3"></i>
+                  </div>
+                  <h5 class="card-title">Tienda Online</h5>
+                  <p class="card-text">
+                    Explora nuestro catálogo de productos con precios especiales y ofertas destacadas.
+                  </p>
+                  <span class="btn btn-light btn-sm mt-2">
+                    <i class="bi bi-arrow-right"></i> Ir a la tienda
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+          
+          <!-- Tarjeta Búsqueda Anticipada -->
+          <div class="col-md-4">
+            <a href="/busqueda-anticipada" class="card-link">
+              <div class="card feature-card busqueda-card">
+                <div class="card-body text-center">
+                  <div class="card-icon">
+                    <i class="bi bi-search"></i>
+                  </div>
+                  <h5 class="card-title">Búsqueda Anticipada</h5>
+                  <p class="card-text">
+                    Encuentra productos al instante con nuestra búsqueda en tiempo real mediante API.
+                  </p>
+                  <span class="btn btn-light btn-sm mt-2">
+                    <i class="bi bi-arrow-right"></i> Buscar productos
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+          
+          <!-- Tarjeta React -->
+          <div class="col-md-4">
+            <a href="/public/react/index.html" class="card-link">
+              <div class="card feature-card react-card">
+                <div class="card-body text-center">
+                  <div class="card-icon">
+                    <i class="bi bi-code-slash"></i>
+                  </div>
+                  <h5 class="card-title">App React</h5>
+                  <p class="card-text">
+                    Interfaz moderna desarrollada con React y Vite para una experiencia SPA fluida.
+                  </p>
+                  <span class="btn btn-light btn-sm mt-2">
+                    <i class="bi bi-arrow-right"></i> Ver aplicación
+                  </span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="tech-badges">
+          <span class="tech-badge"><i class="bi bi-filetype-js"></i> Node.js</span>
+          <span class="tech-badge"><i class="bi bi-server"></i> Express</span>
+          <span class="tech-badge"><i class="bi bi-database"></i> MongoDB</span>
+          <span class="tech-badge"><i class="bi bi-code-square"></i> React</span>
+          <span class="tech-badge"><i class="bi bi-box"></i> Docker</span>
+          <span class="tech-badge"><i class="bi bi-shield-check"></i> Caddy</span>
+        </div>
+      </section>
+      
+      <footer class="footer">
+        <p>
+          <i class="bi bi-mortarboard"></i> 
+          Práctica 7 - DAI | Universidad de Granada
+        </p>
+        <p class="small">
+          Desarrollado por Todor Gliga, Florin Emanuel
+        </p>
+      </footer>
+    </div>
+    
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

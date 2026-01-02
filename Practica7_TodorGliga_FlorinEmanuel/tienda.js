@@ -4,6 +4,7 @@ import session   from "express-session"
 import nunjucks  from "nunjucks"
 import cookieParser from "cookie-parser"
 import jwt from "jsonwebtoken"
+import cors from "cors"
 import TiendaRouter from "./routes/router_tienda.js"
 import UsuariosRouter from "./routes/router_usuarios.js"
 import ApiRouter from "./routes/router_api.js"
@@ -15,6 +16,9 @@ console.log('Conexión a base de datos establecida')
 
 
 const app = express()
+
+// Habilitar CORS para permitir peticiones desde React (Vite en puerto 5173)
+app.use(cors())
 
 // Middleware para parsear cookies
 app.use(cookieParser())

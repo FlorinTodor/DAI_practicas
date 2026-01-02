@@ -1,0 +1,27 @@
+{
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.8",
+    "chokidar": "^3.6.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.0",
+    "nunjucks": "^3.2.4",
+    "react": "^19.2.3",
+    "swr": "^2.3.7",
+    "winston": "^3.18.3"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file=.env tienda.js",
+    "start": "node --env-file=.env tienda.js",
+    "build:react": "cd my-project && npm run build",
+    "prod:up": "docker compose -f docker-compose-prod.yml --env-file .env.prod up -d --build",
+    "prod:down": "docker compose -f docker-compose-prod.yml down",
+    "prod:logs": "docker compose -f docker-compose-prod.yml logs -f",
+    "prod:restart": "docker compose -f docker-compose-prod.yml restart"
+  }
+}

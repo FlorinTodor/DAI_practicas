@@ -1,0 +1,41 @@
+
+
+# Dependencias
+node_modules/
+
+# Variables de entorno (contienen contraseñas)
+.env
+.env.prod
+.env.local
+.env.*.local
+
+# Datos de MongoDB (muy pesado y contiene datos locales)
+data/
+
+# Logs
+logs/
+*.log
+
+# Build de React (se regenera con npm run build)
+my-project/dist/
+my-project/node_modules/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Cache
+.cache/
+.npm/
+

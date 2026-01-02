@@ -1,0 +1,82 @@
+# docker-compose-prod.yml
+# Despliegue de producción con MongoDB, aplicación Node.js y Caddy como proxy inverso
+
+services:
+  # Servicio 1: Base de datos MongoDB
+  mongo:
+    image: mongo:8
+    container_name: mongo-dai
+    restart: unless-stopped
+    volumes:
+      - ./data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${USER_DB}
+      MONGO_INITDB_ROOT_PASSWORD: ${PASS}
+    networks:
+      - tienda-network
+    # No exponemos el puerto al exterior en producción por seguridad
+
+  # Servicio 1.5: Mongo Express (para administración de BD)
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express-dai
+    depends_on:
+      - mongo
+    restart: unless-stopped
+    ports:
+      - 8082:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${USER_DB}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${PASS}
+      ME_CONFIG_MONGODB_URL: mongodb://${USER_DB}:${PASS}@mongo:27017/
+      ME_CONFIG_BASICAUTH: false
+    networks:
+      - tienda-network
+
+  # Servicio 2: Aplicación de la tienda (Node.js)
+  tienda:
+    container_name: tienda-dai
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      - USER_DB=${USER_DB}
+      - PASS=${PASS}
+      - IN=production
+      - NODE_ENV=production
+      - SECRET_KEY=${SECRET_KEY}
+      - PORT=8000
+      - MONGO_HOST=mongo
+    networks:
+      - tienda-network
+    # No exponemos el puerto directamente, Caddy hace de proxy
+
+  # Servicio 3: Proxy inverso Caddy
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy-dai
+    restart: unless-stopped
+    depends_on:
+      - tienda
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./public:/usr/share/caddy/public
+      - ./my-project/dist:/usr/share/caddy/public/react
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - tienda-network
+
+networks:
+  tienda-network:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

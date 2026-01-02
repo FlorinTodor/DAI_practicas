@@ -6,6 +6,10 @@ import connectDB from './model/db.js'
 import Producto from './model/Producto.js'
 	
 await connectDB()
+
+// IMPORTANTE: Borrar datos existentes antes de insertar para evitar duplicados
+console.log('Borrando productos existentes...')
+await Producto.deleteMany({})
 	
 const datos_productos = Lee_archivo('datos_mercadona.json')
 const lista_productos = JSON.parse(datos_productos) 

@@ -1,0 +1,41 @@
+# Caddyfile - Configuración del proxy inverso para la tienda DAI
+# Puerto 80 para HTTP (sin HTTPS en desarrollo local)
+
+:80 {
+    # Redirección para la aplicación React
+    redir /react /public/react/index.html
+
+    # Página de índice principal
+    handle /index {
+        root * /usr/share/caddy/public
+        rewrite * /index.html
+        file_server
+    }
+
+    # Servir archivos estáticos del directorio public
+    handle_path /public/* {
+        root * /usr/share/caddy/public
+        file_server
+    }
+
+    # Proxy inverso para la aplicación Node.js (todo lo demás)
+    handle /* {
+        reverse_proxy tienda-dai:8000
+    }
+
+    # Página 404 personalizada (a nivel global)
+    handle_errors {
+        @404 {
+            expression {http.error.status_code} == 404
+        }
+        rewrite @404 /public/404.html
+        root * /usr/share/caddy
+        file_server
+    }
+
+    # Logging a stdout para ver en docker logs
+    log {
+        output stdout
+        format console
+    }
+}

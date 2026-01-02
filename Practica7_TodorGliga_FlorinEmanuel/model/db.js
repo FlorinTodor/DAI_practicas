@@ -1,7 +1,9 @@
 // ./model/db.js
 import mongoose from "mongoose";
 
-const url = `mongodb://${process.env.USER_DB}:${process.env.PASS}@localhost:27017/DAI?authSource=admin`
+// En producción usa MONGO_HOST (nombre del contenedor), en desarrollo usa localhost
+const mongoHost = process.env.MONGO_HOST || 'localhost';
+const url = `mongodb://${process.env.USER_DB}:${process.env.PASS}@${mongoHost}:27017/DAI?authSource=admin`
 	
 export default async function connectDB() {            // export default
 	try {

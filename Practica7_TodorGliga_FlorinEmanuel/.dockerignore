@@ -1,0 +1,70 @@
+# Ignorar node_modules (se instalan en el contenedor)
+node_modules/
+
+# Datos de MongoDB (se montan como volumen)
+data/
+
+# Logs (se generan en el contenedor)
+logs/
+
+# Archivos de desarrollo
+*.log
+npm-debug.log*
+.npm
+
+# Git
+.git/
+.gitignore
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Documentación
+documentacion/
+*.md
+README*
+
+# Archivos de test
+test-api.http
+*.test.js
+*.spec.js
+
+# Archivos HTML de scraping (no necesarios en producción)
+htmls/
+
+# Archivos temporales
+tmp/
+temp/
+*.tmp
+
+# Archivos de configuración de desarrollo
+docker-compose.yml
+docker-compose-prod.yml
+Dockerfile
+.dockerignore
+Caddyfile
+
+# Proyecto React (se monta separadamente)
+my-project/
+
+# Archivos antiguos
+old_files/
+
+# Archivos de configuración específicos
+tailwind.config.js
+
+# Scripts de utilidad
+cargar_datos.js
+consultas.js
+parser_aceites.js
+seed.js
+
+# Archivos de datos
+datos_mercadona.json

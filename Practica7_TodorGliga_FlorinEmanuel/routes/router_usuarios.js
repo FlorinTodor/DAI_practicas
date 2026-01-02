@@ -51,9 +51,11 @@ router.post('/login', async (req, res) => {
     );
     
     // Enviar token en una cookie
+    // Nota: secure solo debe ser true si usamos HTTPS real
     res.cookie("access_token", token, {
       httpOnly: true,
-      secure: process.env.IN === 'production',
+      secure: false,  // Cambiar a true solo cuando tengamos HTTPS real con certificado
+      sameSite: 'lax',
       maxAge: 24 * 60 * 60 * 1000 // 24 horas en milisegundos
     }).redirect('/');
     
